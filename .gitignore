@@ -1,0 +1,26 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+*.log
+
+# Local experiment outputs (kept on disk; not published)
+results/
+figures/
+supplementary/*.csv
+
+# Archives and local scratch
+_archive*/
+*.zip
+*.tar
+*.tar.gz
