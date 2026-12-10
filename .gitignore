@@ -18,6 +18,8 @@ build/
 results/
 figures/
 supplementary/*.csv
+!supplementary/rstrict_per_seed.csv
+!supplementary/rstrict_cell_summary.csv
 
 # Archives and local scratch
 _archive*/

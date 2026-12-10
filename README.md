@@ -1,13 +1,22 @@
 # ROOT-DKP: code companion
 
-Python package and scripts for **Robust Optimization Over Time** on the
-Dynamic Binary Knapsack Problem (ROOT-DKP): Fu-style seasonal environments,
-white-box parameter predictors, RIGA with multi-horizon greedy repair, safety
-margins, and literature-inspired uncertainty-handling mechanisms.
+Code, scripts, and per-seed result summaries for the manuscript
 
-This repository contains **source code only** (no raw experiment dumps).
-Per-seed result summaries used in the paper are provided as journal
-supplementary material (`rstrict_per_seed.csv`, `rstrict_cell_summary.csv`).
+**Robust Optimization over Time in Discrete Search Spaces: Formulation, Feasibility Dynamics, and Empirical Analysis,**
+
+submitted to *Applied Soft Computing*.
+
+Authors: Pavel Novoa-Hernández, Belén Melián-Batista, J. Marcos Moreno-Vega, and David A. Pelta.
+
+The manuscript studies robust optimization over time for the dynamic binary knapsack problem: seasonal environments with noise, white-box predictors, a random-immigrants genetic algorithm with multi-horizon greedy repair, safety margins on constraint forecasts, and uncertainty-handling mechanisms adapted from the literature.
+
+## What is in this repository
+
+- `src/root_dkp_poc/`: the Python package.
+- `scripts/`: experiment runners, calibration, and the scripts that build the figures and appendix tables.
+- `supplementary/`: per-seed strict-robustness summaries (`rstrict_per_seed.csv`, `rstrict_cell_summary.csv`) and a description of the columns and seed blocks. Aggregated tables are also reported in Appendix A of the manuscript.
+
+Campaign dumps and generated figures stay on disk under `results/` and `figures/`. Those directories are not part of this repository.
 
 ## Setup
 
@@ -40,12 +49,10 @@ python scripts/run_poc.py
 
 Experiment orchestration and plotting live under `scripts/`.
 
-## Reproducing paper analyses
+## Reproducing the manuscript analyses
 
-Large factorial campaigns write JSON/CSV under a local `results/` directory
-(ignored by git). After runs, appendix and supplementary tables can be built
-with scripts such as `make_appendix_tables.py` and `export_supplementary.py`.
+Large factorial campaigns write JSON and CSV under a local `results/` directory. After those runs, the appendix tables and the files in `supplementary/` can be rebuilt with `scripts/make_appendix_tables.py` and `scripts/export_supplementary.py`. The released summaries and their seed blocks are described in `supplementary/README.md`.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT. See `LICENSE`.
