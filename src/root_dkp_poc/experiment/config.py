@@ -279,51 +279,6 @@ def ceiling_smoke_sweep(**overrides: Any) -> SweepConfig:
     return SweepConfig(**base)  # type: ignore[arg-type]
 
 
-def difficulty_sweep(**overrides: Any) -> SweepConfig:
-    """
-    Intrinsic difficulty study: EXACT + ORACLE only.
-
-    Factors: Φ∈{p,w,C,comb}, ρ∈{0,0.5,2}, Δe∈{10,50,90}, W∈{2,6,10}.
-    One job per (cell, seed) computes targets, ORACLE adaptation, and accessibility.
-    """
-    base = dict(
-        n=50,
-        n_deploy=50,
-        Hs=(2, 6, 10),
-        taus=(10, 50, 90),
-        targets=("p", "w", "C", "comb"),
-        sigma_ratios=(0.0, 0.5, 2.0),
-        period=4.0,
-        pop_size=50,
-        immigrant_frac=0.2,
-        n_runs=20,
-        predictors=("exact", "oracle"),
-        margins=(0.0,),
-    )
-    base.update(overrides)
-    return SweepConfig(**base)  # type: ignore[arg-type]
-
-
-def difficulty_pilot_sweep(**overrides: Any) -> SweepConfig:
-    """Small pilot before the full difficulty campaign."""
-    base = dict(
-        n=50,
-        n_deploy=50,
-        Hs=(2, 10),
-        taus=(10, 50, 90),
-        targets=("p", "w"),
-        sigma_ratios=(0.0, 2.0),
-        period=4.0,
-        pop_size=50,
-        immigrant_frac=0.2,
-        n_runs=2,
-        predictors=("exact", "oracle"),
-        margins=(0.0,),
-    )
-    base.update(overrides)
-    return SweepConfig(**base)  # type: ignore[arg-type]
-
-
 def literature_sweep(**overrides: Any) -> SweepConfig:
     """
     RQ4 literature mechanisms under SEASONAL point forecasts.

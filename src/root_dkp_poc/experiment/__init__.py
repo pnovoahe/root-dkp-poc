@@ -3,8 +3,6 @@
 from .config import (
     RunConfig,
     SweepConfig,
-    difficulty_pilot_sweep,
-    difficulty_sweep,
     frequency_sweep,
     full_sweep,
     horizon_sweep,
@@ -24,8 +22,6 @@ __all__ = [
     "frequency_sweep",
     "horizon_sweep",
     "literature_sweep",
-    "difficulty_sweep",
-    "difficulty_pilot_sweep",
     "run_paired",
     "run_sweep",
     "run_sweep_parallel",
